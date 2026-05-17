@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070a12;
+  --foreground: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.13), transparent 30%),
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.13), transparent 28%),
+    linear-gradient(180deg, #070a12 0%, #0b1020 45%, #070a12 100%);
+  color: var(--foreground);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.45);
+  color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.12),
+    transparent 35%,
+    rgba(168, 85, 247, 0.12)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===============================
+   AJUSTES RESPONSIVE MOBILE
+   =============================== */
+@media (max-width: 640px) {
+  section {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  h1 {
+    font-size: 2.35rem !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  h2 {
+    font-size: 2rem !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.035em !important;
+  }
+
+  h3 {
+    line-height: 1.2 !important;
+  }
+
+  p {
+    overflow-wrap: anywhere;
+  }
+
+  .rounded-\[2\.5rem\] {
+    border-radius: 1.5rem !important;
+  }
+
+  .rounded-\[2rem\] {
+    border-radius: 1.35rem !important;
+  }
+
+  .rounded-\[3rem\] {
+    border-radius: 1.5rem !important;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: 2.1rem !important;
+  }
+
+  h2 {
+    font-size: 1.8rem !important;
+  }
+}
